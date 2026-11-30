@@ -67,3 +67,9 @@ Short message in English, e.g. `Add item limit per user`.
 
 - **Title**: the TP number, a colon, then a short name, e.g. `TP3: extern config`. If the PR is not related to a TP, just write a short name.
 - **Description**: a brief message summarizing what the PR does, e.g. `Implement Spring config for max number of items per user.`
+
+Every PR must be reviewed by a collaborator other than the one who opened it before getting merged into `master`.
+
+## Branches
+
+If the branch is a top-level feature, e.g. `config` or `doc`, just keep the name short. If it's for a more detailed feature, be more precise, e.g. `users/auth` or `items/update-item-route`. For bugs, use `bugs/bug-name`.
