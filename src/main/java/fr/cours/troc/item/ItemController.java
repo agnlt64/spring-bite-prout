@@ -9,6 +9,12 @@ import java.util.Collection;
 @RestController
 @RequestMapping("/items")
 public class ItemController {
+    private final ItemService itemService;
+
+    public ItemController(ItemService itemService) {
+        this.itemService = itemService;
+    }
+
     @GetMapping
     public ResponseEntity<Collection<Item>> getItems(@RequestParam String ownerId) {
         throw new UnsupportedOperationException("Not implemented yet.");
