@@ -35,4 +35,9 @@ public class InMemoryItemRepository implements ItemRepository {
     public Item deleteById(Long id){
         return items.remove(id);
     }
+
+    @Override 
+    public long countByOwnerId(Long ownerId) {
+        return items.values().stream().filter(i -> ownerId.equals(i.getOwnerId())).count();
+    }
 }

@@ -10,4 +10,6 @@ public interface ItemRepository {
     Item findById(Long id);
 
     Item deleteById(Long id);
+
+    long countByOwnerId(Long ownerId);
 }
