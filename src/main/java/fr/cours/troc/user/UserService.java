@@ -20,4 +20,17 @@ public class UserService {
     public User create(User user) {
         return users.save(user);
     }
+
+    public User findById(Long id) {
+        return users.findById(id);
+    }
+
+    public void delete(Long id) {
+        users.deleteById(id);
+    }
+    
+    public User modifyById(Long id, User user) {
+        users.findById(id).setName(user.getName());
+        return user;
+    }
 }
