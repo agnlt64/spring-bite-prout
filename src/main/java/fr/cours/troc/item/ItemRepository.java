@@ -8,4 +8,6 @@ public interface ItemRepository {
     List<Item> findAll();
 
     Item findById(Long id);
+
+    Item deleteById(Long id);
 }

@@ -21,9 +21,31 @@ public class ItemService {
     }
 
     public Item create(Item item) {
+        return save(item);
+    }
+
+
+    public Item update(Long id, Item item) {
+        if (items.findById(id) == null) {
+            return null;
+        }
+        item.setId(id);
+        return save(item);
+    }
+
+    private Item save(Item item) {
         if (users.findById(item.getOwnerId()) == null) {
             throw new IllegalArgumentException("Utilisateur introuvable : " + item.getOwnerId());
         }
         return items.save(item);
+    }
+
+    public Item findItemById(Long id) {
+        return items.findById(id);
+    }
+
+    public Item deleteById(Long id) {
+        Item item = items.deleteById(id);
+        return item;
     }
 }

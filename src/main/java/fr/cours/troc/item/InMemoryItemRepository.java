@@ -30,4 +30,9 @@ public class InMemoryItemRepository implements ItemRepository {
     public Item findById(Long id) {
         return items.get(id); // null si absent
     }
+
+    @Override
+    public Item deleteById(Long id){
+        return items.remove(id);
+    }
 }
