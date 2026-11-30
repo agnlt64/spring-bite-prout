@@ -4,6 +4,7 @@ import java.net.URI;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -39,5 +40,15 @@ public class UserController {
     public ResponseEntity<User> createUser(@RequestBody User user) {
         User saved = users.create(user);
         return ResponseEntity.created(URI.create("/users/" + saved.getId())).body(saved);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteUser(@PathVariable Long id) {
+        User user = users.findById(id);
+        if (user == null) {
+            return ResponseEntity.notFound().build();
+        }
+        users.delete(id);
+        return ResponseEntity.noContent().build();
     }
 }
