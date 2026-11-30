@@ -11,26 +11,26 @@ import java.util.Collection;
 public class ItemController {
     @GetMapping
     public ResponseEntity<Collection<Item>> getItems(@RequestParam String ownerId) {
-        //TODO
+        throw new UnsupportedOperationException("Not implemented yet.");
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<Item> getItemById(@PathVariable String id) {
-        //TODO
+        throw new UnsupportedOperationException("Not implemented yet.");
     }
 
     @PostMapping
     public ResponseEntity<Item> createItem(@RequestBody Item item) {
-
+        throw new UnsupportedOperationException("Not implemented yet.");
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<Item> updateItem(@RequestBody Item item, @PathVariable String id) {
-
+        throw new UnsupportedOperationException("Not implemented yet.");
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Item> deleteItem(@PathVariable String id) {
-
+        throw new UnsupportedOperationException("Not implemented yet.");
     }
 }
