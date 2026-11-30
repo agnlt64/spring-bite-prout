@@ -29,6 +29,11 @@ public class InMemoryUserRepository implements UserRepository {
 
     @Override
     public User findById(Long id) {
-        return users.get(id); // null si absent
+        return users.get(id);
+    }
+
+    @Override 
+    public void deleteById(Long id) {
+        users.remove(id);
     }
 }
