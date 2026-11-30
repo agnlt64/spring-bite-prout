@@ -61,35 +61,47 @@ public class ItemController {
 
     /**
      * Soumet un nouvel objet au service de création.
-     * Les champs de la requête sont affectés à l'objet initial après l'appel au service.
      *
-     * @param item requête contenant le nom, l'identifiant du propriétaire et la quantité
+     * @param request requête contenant le nom, l'identifiant du propriétaire et la quantité
      * @return en cas de succès, une réponse HTTP 201 avec l'objet renvoyé par le service
      *         et l'en-tête {@code Location} indiquant son URI
-     * @throws IllegalArgumentException si le service ne trouve pas le propriétaire de l'objet soumis
+     *         ou une réponse HTTP 400 si le propriétaire est introuvable
      */
     @PostMapping
-    public ResponseEntity<Item> createItem(@RequestBody ItemRequest item) {
-        Item item1 = new Item();
-        Item created = itemService.create(item1);
-        item1.setName(item.name());
-        item1.setOwnerId(item.ownerId());
-        item1.setQuantity(item.quantity());
+    public ResponseEntity<Item> createItem(@RequestBody ItemRequest request) {
+        Item item = new Item();
+        item.setName(request.name());
+        item.setOwnerId(request.ownerId());
+        item.setQuantity(request.quantity());
+        Item created = itemService.create(item);
         URI location = URI.create("/items/" + created.getId());
-
         return ResponseEntity.created(location).body(created);
     }
 
     /**
-     * Route prévue pour mettre à jour un objet existant.
+     * Met à jour un objet existant.
      *
-     * @param item données de mise à jour
+     * @param request données de mise à jour
      * @param id identifiant de l'objet à mettre à jour
-     * @throws UnsupportedOperationException systématiquement, car la route reste à implémenter
+     * @return HTTP 200 avec l'objet mis à jour, HTTP 404 si l'objet est introuvable,
+     *         ou HTTP 400 si le propriétaire est introuvable
      */
     @PutMapping("/{id}")
-    public ResponseEntity<Item> updateItem(@RequestBody ItemRequest item, @PathVariable String id) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+    public ResponseEntity<Item> updateItem(@RequestBody ItemRequest request, @PathVariable Long id) {
+        Item item = new Item();
+        item.setName(request.name());
+        item.setOwnerId(request.ownerId());
+        item.setQuantity(request.quantity());
+        Item updated = itemService.update(id, item);
+        if (updated == null) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(updated);
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<String> handleInvalidItem(IllegalArgumentException exception) {
+        return ResponseEntity.badRequest().body(exception.getMessage());
     }
 
     /**
