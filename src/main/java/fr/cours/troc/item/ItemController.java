@@ -18,7 +18,13 @@ public class ItemController {
 
     @GetMapping
     public ResponseEntity<Collection<Item>> getItems(@RequestParam Long ownerId) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        Collection<Item> items = itemService.findAll();
+
+        if(ownerId != null) {
+            items = items.stream().filter(item -> item.getOwnerId().equals(ownerId)).toList();
+        }
+
+        return new ResponseEntity<>(items, HttpStatus.OK);
     }
 
     @GetMapping("/{id}")
@@ -42,7 +48,11 @@ public class ItemController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Item> deleteItem(@PathVariable String id) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+    public ResponseEntity<Item> deleteItem(@PathVariable Long id) {
+        Item item = itemService.deleteById(id);
+        if (item == null)
+            return ResponseEntity.notFound().build();
+
+        return new ResponseEntity<>(item, HttpStatus.NO_CONTENT);
     }
 }

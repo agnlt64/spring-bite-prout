@@ -30,4 +30,9 @@ public class ItemService {
     public Item findItemById(Long id) {
         return items.findById(id);
     }
+
+    public Item deleteById(Long id) {
+        Item item = items.deleteById(id);
+        return item;
+    }
 }
