@@ -38,8 +38,10 @@ public class UserController {
     }
 
     @PostMapping
-    public ResponseEntity<User> createUser(@RequestBody User user) {
-        User saved = users.create(user);
+    public ResponseEntity<User> createUser(@RequestBody UserRequest user) {
+        User newUser = new User();
+        newUser.setName(user.name());
+        User saved = users.create(newUser);
         return ResponseEntity.created(URI.create("/users/" + saved.getId())).body(saved);
     }
 
@@ -52,15 +54,15 @@ public class UserController {
         users.delete(id);
         return ResponseEntity.noContent().build();
     }
-    
+
     @PutMapping("/{id}")
-    public ResponseEntity<User> modifyUser(@PathVariable Long id, @RequestBody User user) {
+    public ResponseEntity<User> modifyUser(@PathVariable Long id, @RequestBody UserRequest user) {
         User existingUser = users.findById(id);
         if (existingUser == null) {
             return ResponseEntity.notFound().build();
         }
         existingUser.setId(id);
-        existingUser.setName(user.getName());
+        existingUser.setName(user.name());
         return ResponseEntity.ok(existingUser);
     }
 }
