@@ -44,7 +44,7 @@ public class UserController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteUser(@PathVariable Long id) {
+        public ResponseEntity<Void> deleteUser(@PathVariable Long id) {
         User user = users.findById(id);
         if (user == null) {
             return ResponseEntity.notFound().build();
