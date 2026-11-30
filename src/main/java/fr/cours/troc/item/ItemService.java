@@ -4,16 +4,19 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import fr.cours.troc.item.exceptions.ItemLimitExceededException;
 import fr.cours.troc.user.UserRepository;
 
 @Service 
 public class ItemService {
     private final ItemRepository items;
     private final UserRepository users;
+    private final ItemProperties properties;
 
-    public ItemService(ItemRepository items, UserRepository users) {
+    public ItemService(ItemRepository items, UserRepository users, ItemProperties properties) {
         this.users = users;
         this.items = items;
+        this.properties = properties;
     }
 
     public List<Item> findAll() {
@@ -21,6 +24,9 @@ public class ItemService {
     }
 
     public Item create(Item item) {
+        if (items.countByOwnerId(item.getOwnerId()) >= properties.maxPerUser()) {
+            throw new ItemLimitExceededException("Number of items for a given user can't be greater than " + properties.maxPerUser());
+        }
         return save(item);
     }
 

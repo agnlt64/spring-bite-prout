@@ -5,6 +5,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import fr.cours.troc.item.exceptions.ItemLimitExceededException;
+
 import java.net.URI;
 import java.util.Collection;
 
@@ -102,6 +104,11 @@ public class ItemController {
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<String> handleInvalidItem(IllegalArgumentException exception) {
         return ResponseEntity.badRequest().body(exception.getMessage());
+    }
+
+    @ExceptionHandler(ItemLimitExceededException.class)
+    public ResponseEntity<String> handleItemLimitExceeded(ItemLimitExceededException exception) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(exception.getMessage());
     }
 
     /**
