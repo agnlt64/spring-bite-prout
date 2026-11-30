@@ -28,4 +28,9 @@ public class UserService {
     public void delete(Long id) {
         users.deleteById(id);
     }
+    
+    public User modifyById(Long id, User user) {
+        users.findById(id).setName(user.getName());
+        return user;
+    }
 }
