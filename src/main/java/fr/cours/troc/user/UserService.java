@@ -20,4 +20,8 @@ public class UserService {
     public User create(User user) {
         return users.save(user);
     }
+
+    public User findById(Long id) {
+        return users.findById(id);
+    }
 }
