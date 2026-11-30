@@ -26,4 +26,8 @@ public class ItemService {
         }
         return items.save(item);
     }
+
+    public Item findItemById(Long id) {
+        return items.findById(id);
+    }
 }

@@ -1,6 +1,7 @@
 package fr.cours.troc.item;
 
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -16,22 +17,27 @@ public class ItemController {
     }
 
     @GetMapping
-    public ResponseEntity<Collection<Item>> getItems(@RequestParam String ownerId) {
+    public ResponseEntity<Collection<Item>> getItems(@RequestParam Long ownerId) {
         throw new UnsupportedOperationException("Not implemented yet.");
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Item> getItemById(@PathVariable String id) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+    public ResponseEntity<Item> getItemById(@PathVariable Long id) {
+        Item item = itemService.findItemById(id);
+
+        if(item == null)
+            return ResponseEntity.notFound().build();
+
+        return new ResponseEntity<>(item, HttpStatus.OK);
     }
 
     @PostMapping
-    public ResponseEntity<Item> createItem(@RequestBody Item item) {
+    public ResponseEntity<Item> createItem(@RequestBody ItemRequest item) {
         throw new UnsupportedOperationException("Not implemented yet.");
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Item> updateItem(@RequestBody Item item, @PathVariable String id) {
+    public ResponseEntity<Item> updateItem(@RequestBody ItemRequest item, @PathVariable String id) {
         throw new UnsupportedOperationException("Not implemented yet.");
     }
 
